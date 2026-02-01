@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecurePass | Next-Gen Password Generator</title>
+    <meta name="description" content="Generate cryptographically secure, strong passwords with ease. Full control over complexity and length.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Main Generator Card -->
+        <main class="card">
+            <h1>SecurePass</h1>
+            <p class="subtitle">Generate strong, unique passwords with full control.</p>
+
+            <div class="password-box">
+                <div class="password-input-wrapper">
+                    <input type="text" id="passwordDisplay" readonly placeholder="Click Generate" aria-label="Generated Password">
+                    <button class="visibility-toggle" id="toggleVisibility" title="Toggle visibility">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                    </button>
+                </div>
+            </div>
+
+            <div class="control-group">
+                <label for="lengthRange">Password Length: <span id="lengthValue">16</span></label>
+                <div class="length-control">
+                    <input type="range" id="lengthRange" min="4" max="64" value="16">
+                </div>
+            </div>
+
+            <div class="control-group">
+                <label>Character Sets</label>
+                <div class="checkbox-grid">
+                    <label class="checkbox-item">
+                        <input type="checkbox" id="useLower" checked>
+                        <span>Lowercase (a-z)</span>
+                    </label>
+                    <label class="checkbox-item">
+                        <input type="checkbox" id="useUpper" checked>
+                        <span>Uppercase (A-Z)</span>
+                    </label>
+                    <label class="checkbox-item">
+                        <input type="checkbox" id="useDigits" checked>
+                        <span>Numbers (0-9)</span>
+                    </label>
+                    <label class="checkbox-item">
+                        <input type="checkbox" id="useSymbols" checked>
+                        <span>Symbols (!@#...)</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="control-group">
+                <label class="checkbox-item">
+                    <input type="checkbox" id="avoidAmbiguous" checked>
+                    <span>Avoid Ambiguous (O0l1I|)</span>
+                </label>
+            </div>
+
+            <div class="strength-meter">
+                <div class="strength-bar-container">
+                    <div id="strengthBar"></div>
+                </div>
+                <div class="strength-info">
+                    <span>Security Strength</span>
+                    <span id="strengthText">Waiting...</span>
+                </div>
+            </div>
+
+            <div class="button-row">
+                <button id="generateBtn" class="primary">Generate Password</button>
+                <button id="copyBtn" class="secondary">Copy</button>
+            </div>
+        </main>
+
+        <!-- History Card -->
+        <aside class="card history-card">
+            <h2>History</h2>
+            <p class="subtitle">Last 30 generated passwords</p>
+            <div id="historyList" class="history-list">
+                <!-- History items will be injected here -->
+                <p style="color: var(--text-muted); text-align: center; margin-top: 2rem;">No history yet</p>
+            </div>
+        </aside>
+    </div>
+
+    <div id="toast" class="toast">Copied to clipboard!</div>
+
+    <script src="script.js"></script>
+</body>
+</html>
